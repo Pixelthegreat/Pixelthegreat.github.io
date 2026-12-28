@@ -3,21 +3,30 @@ const elem_terminal = document.getElementById('terminal');
 
 const projects = [
 	'bakey',
+	'bea',
+	'beetype',
 	'eclair-os',
 	'emerald',
 	'lv2-plugins',
+	'rook',
 ];
 const project_descriptions = {
 	'bakey': 'A simple and portable terminal emulator written in C.',
+	'bea': 'A small, fun and friendly compiled language designed for end user applications and inspired by Java, C# and Rust.',
+	'beetype': 'A font renderer and glyph cache that wraps around FreeType.',
 	'eclair-os': 'A hobby operating system written in C for the X86 platform. It is at this point more of an artistic project.',
 	'emerald': 'A simple python-like scripting language designed around speed, efficiency and versatility.',
 	'lv2-plugins': 'A collection of audio plugins / effects in the LV2 format.',
+	'rook': 'An operating system written in C.',
 };
 const project_pages = {
 	'bakey': 'https://github.com/Pixelthegreat/bakey',
+	'bea': 'software/bea/index.html',
+	'beetype': 'https://github.com/Pixelthegreat/beetype',
 	'eclair-os': 'https://github.com/Pixelthegreat/eclair-os',
 	'emerald': 'https://github.com/Pixelthegreat/emerald',
 	'lv2-plugins': 'https://github.com/Pixelthegreat/lv2-plugins',
+	'rook': 'https://github.com/Pixelthegreat/rook',
 };
 
 function display_project(name) {

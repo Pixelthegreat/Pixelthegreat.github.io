@@ -37,10 +37,15 @@ div#section-area > p pre {
 	border-radius: 3px;
 	overflow: scroll;
 	padding: 2mm;
+	font-size: 10pt;
+	font-family: monospace;
 }
 div#section-area > p p {
 	margin-bottom: 0.2cm;
 	text-align: justify;
+}
+div#section-area > p p, div#section-area > p a {
+	font-family: serif;
 }
 
 span.odt2md-center-alignment {
