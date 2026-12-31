@@ -48,14 +48,25 @@ const elem_notes = document.getElementsByClassName('note');
 for (let i = 0; i < elem_sups.length; i++) {
 
 	let sup = elem_sups[i];
-	let note = elem_notes[sup.innerText-1];
+	let j = sup.innerText-1;
+
+	let note = elem_notes[j];
+	note.noteHovered = false;
 
 	sup.innerHTML = `<a href="javascript:void(0)">${sup.innerText}</a>`;
 
-	sup.addEventListener('mouseenter', () => {
-		note.parentElement.style.display = 'block';
+	sup.addEventListener('mouseenter', (e) => {
+		if (!note.noteHovered) {
+			note.parentElement.style.display = 'block';
+			note.parentElement.style.left = `calc(${e.clientX}px - 5mm)`;
+			note.parentElement.style.top = `calc(${e.clientY}px - 5mm)`;
+		}
+		note.noteHovered = true;
 	});
-	sup.addEventListener('mouseleave', () => {
-		note.parentElement.style.display = 'none';
+	note.parentElement.addEventListener('mouseleave', () => {
+		if (note.noteHovered) {
+			note.parentElement.style.display = 'none';
+		}
+		note.noteHovered = false;
 	});
 }

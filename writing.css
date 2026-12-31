@@ -44,7 +44,7 @@ div#section-area > p p {
 	margin-bottom: 0.2cm;
 	text-align: justify;
 }
-div#section-area > p p, div#section-area > p a {
+div#section-area > p p, div#section-area > p a, div#section-area > p ul {
 	font-family: serif;
 }
 
@@ -56,6 +56,13 @@ span.odt2md-center-alignment {
 
 p:has(> span.note) {
 	display: none;
+	position: fixed;
+	padding: 3mm;
+	background-color: var(--dark-1);
+	border: 1px solid var(--dark-3);
+	max-width: 6cm;
+	max-height: 6cm;
+	overflow: scroll;
 }
 
 /* dark color scheme */
