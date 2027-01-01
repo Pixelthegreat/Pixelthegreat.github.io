@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>BISC | fanfavoritessofar.com</title>
+	</head>
+	<style>
+		div#header {
+			width: max-content;
+			margin-left: auto;
+			margin-right: auto;
+		}
+		div#header a {
+			display: inline-block;
+			color: black;
+			padding-top: 2mm;
+			padding-bottom: 2mm;
+			padding-left: 5mm;
+			padding-right: 5mm;
+			text-decoration: underline;
+		}
+		div#header a:hover {
+			background-color: lightgray;
+		}
+
+		div#content {
+			width: 16cm;
+			margin-left: auto;
+			margin-right: auto;
+		}
+
+		table {
+			width: 100%;
+			border-spacing: 0;
+			border: 1px solid;
+			text-align: left;
+		}
+		th,td {
+			margin: 1mm;
+			border-right: 1px solid black;
+			border-bottom: 1px solid black;
+		}
+		th:last-child, td:last-child {
+			border-right: none;
+		}
+		tr:last-child th, tr:last-child td {
+			border-bottom: none;
+		}
+		th {
+			text-align: center;
+		}
+		th *,td * {
+			vertical-align: middle;
+		}
+
+		textarea {
+			display: block;
+			width: 100%;
+			height: 10em;
+		}
+	</style>
+	<script src="bisc.js" defer></script>
+	<body>
+		<div id="header"><a href="">Home</a><a href="#spec">Spec</a><a href="#try">Try BISC!</a></div>
+		<div id="content">
+			<h2>BISC (Business Instruction Set Processor)</h2>
+			<p>
+				&emsp;BISC is a stack based (virtual) machine language. It was developed a few years ago at CPM (College Primrose Marie) by:
+			</p>
+			<ul>
+				<li>John Cadwell</li>
+				<li>John Phillip</li>
+				<li>Povo Turster</li>
+			</ul>
+			<p>
+				&emsp;Recently BISC was standardized as BISC-93 by the BISC SSSC (Business Instruction Set Processor Special Standard Selection Group). The specification
+			</p>
+			<h2 id="spec">Spec</h2>
+			<p>
+				&emsp;A BISC machine has 32768 words of memory. A word is an unsigned 16-bit integer. The bottom of the memory is the program and the top is the stack (downward growing.) When the machine starts, the program is loaded into the bottom of memory in sequence. Any instructions in a program that are unrecognized are discarded at the load stage.
+			</p>
+			<p>
+				&emsp;The current instruction pointer is always stored in the slot at the stack pointer. The value B is stored after (above) it, and the value A is stored after that. The initial stack pointer is set to <code>32765</code>. If it goes above this value, or below zero, the machine should halt.
+			</p>
+			<p>
+				&emsp;Assuming the machine is not halted, the instruction pointer increments by one after every instruction (Except for <code>#</code>.)
+			</p>
+			<h2 id="spec-inst">Instructions</h2>
+			<table>
+				<tr><th>Character</th><th>Description</th></tr>
+				<tr><td><code>~</code></td><td>Swap A and B</td></tr>
+				<tr><td><code>@</code></td><td>Pop B (Moves IP up)</td></tr>
+				<tr><td><code>#</code></td><td>Pop IP</td></tr>
+				<tr><td><code>1</code> - <code>8</code></td><td>Push number above IP (Moves IP down)</td></tr>
+				<tr><td><code>x</code></td><td>Push 16 above IP</td></tr>
+				<tr><td><code>z</code></td><td>Push 0 above IP</td></tr>
+				<tr><td><code>.</code></td><td>Multiply A and B (<code>A * B</code>), pop them and push result above IP</td></tr>
+				<tr><td><code>+</code></td><td>Add A and B (<code>A + B</code>), pop them and push result above IP</td></tr>
+				<tr><td><code>-</code></td><td>Subtract A and B (<code>A - B</code>), pop them and push result above IP</td></tr>
+				<tr><td><code>:</code></td><td>Read character of user input and push above IP (Behaves like <code>getchar</code>)</td></tr>
+				<tr><td><code>/</code></td><td>Pop B and write character to output (Behaves like <code>putchar</code>)</td></tr>
+				<tr><td><code>^</code></td><td>Copy B and push it above IP</td></tr>
+				<tr><td><code>%</code></td><td>Copy IP and push it above IP</td></tr>
+				<tr><td><code>?</code></td><td>Pop B and skip following instruction if it is nonzero</td></tr>
+				<tr><td><code>&amp;</code></td><td>Copy B and skip following instruction if it is nonzero</td></tr>
+				<tr><td><code>&lt;</code></td><td>Move the stack pointer down and shift the value below IP to above</td></tr>
+				<tr><td><code>&gt;</code></td><td>Move the stack pointer up and shift the value above IP to below</td></tr>
+				<tr><td><code>'</code></td><td>Push the stack pointer value above IP</td></tr>
+				<tr><td><code>*</code></td><td>Pop B and if it is higher than the stack pointer, reverse the order of the items in the stack from the stack pointer (exclusive) to B (exclusive)</td></tr>
+				<tr><td><code>$</code>, <code>(NUL)</code></td><td>Halt the machine</td></tr>
+			</table>
+			<h2 id="try">Try BISC (New for '01!)</h2>
+			<p>
+				&emsp;A special reference interpreter is provided in the JavaScript language. Various parameters
+			</p>
+			<span>&emsp;Program:</span><br>
+			<textarea id="program"></textarea>
+			<button onclick="example('hello')">Hello, world!</button><button onclick="example('truth')">Truth Machine</button><button onclick="example('echo')">Echo</button><br><br>
+			<span>&emsp;Parameters:</span><br>
+			<table>
+				<tr><td>Stepped</td><td><input type="checkbox" id="param-stepped"></input></td></tr>
+				<tr><td>Speed (n/S)</td><td><input type="text" id="param-speed" value="10"></input></td></tr>
+				<tr><td>User Input</td><td><input type="text" id="param-input"></input></td></tr>
+				<tr><td>Control</td><td><button onclick="run()">Run</button><button onclick="stop()">Stop</button><button onclick="step()">Step</button></td></tr>
+			</table><br>
+			<span>&emsp;State (Doesn't update after 60 n/S for performance):</span><br>
+			<table>
+				<tr><td>Running State</td><td id="state-running">halted</td></tr>
+				<tr><td>SP</td><td><input type="text" id="state-sp"></input></td></tr>
+				<tr><td>IP</td><td><input type="text" id="state-ip"></input></td></tr>
+				<tr><td>Instruction</td><td><input type="text" id="state-inst"></input></td></tr>
+				<tr><td>B</td><td><input type="text" id="state-b"></input></td></tr>
+				<tr><td>A</td><td><input type="text" id="state-a"></input></td></tr>
+			</table><br>
+			<span>&emsp;Output:</span><br>
+			<textarea id="output"></textarea>
+		</div>
+	</body>
+</html>
